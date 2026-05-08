@@ -1,0 +1,62 @@
+{
+  "name": "ChallengeSubmission",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "type": "string"
+    },
+    "challenge_title": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "employer_email": {
+      "type": "string"
+    },
+    "applicant_email": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number"
+    },
+    "rank": {
+      "type": "number"
+    },
+    "employer_feedback": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "reviewed",
+        "shortlisted",
+        "rejected"
+      ],
+      "default": "submitted"
+    },
+    "is_winner": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "challenge_id",
+    "challenge_title",
+    "company_name",
+    "employer_email",
+    "applicant_email",
+    "applicant_name",
+    "answer"
+  ]
+}

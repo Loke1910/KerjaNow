@@ -1,0 +1,22 @@
+{
+  "name": "Bookmark",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "user_email"
+  ]
+}

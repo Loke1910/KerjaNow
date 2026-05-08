@@ -1,0 +1,111 @@
+const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
+
+import { useState, useEffect } from "react";
+
+import JobCard from "../components/JobCard";
+import FilterBar from "../components/FilterBar";
+import { Input } from "@/components/ui/input";
+import { Search, Loader2 } from "lucide-react";
+
+export default function Jobs() {
+  const [jobs, setJobs] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [bookmarks, setBookmarks] = useState([]);
+  const [user, setUser] = useState(null);
+  const [filters, setFilters] = useState({
+    location: "All Locations",
+    jobType: "All Types",
+    category: "All Categories",
+    salaryMin: 0,
+  });
+
+  useEffect(() => {
+    const load = async () => {
+      const me = await db.auth.me();
+      setUser(me);
+      const allJobs = await db.entities.Job.filter({ status: "active" }, "-created_date", 100);
+      setJobs(allJobs);
+      setFiltered(allJobs);
+      const bm = await db.entities.Bookmark.filter({ user_email: me.email });
+      setBookmarks(bm.map(b => b.job_id));
+      setLoading(false);
+    };
+    load();
+  }, []);
+
+  useEffect(() => {
+    let result = [...jobs];
+    if (filters.location !== "All Locations") result = result.filter(j => j.location === filters.location);
+    if (filters.jobType !== "All Types") result = result.filter(j => j.job_type === filters.jobType);
+    if (filters.category !== "All Categories") result = result.filter(j => j.category === filters.category);
+    if (filters.salaryMin > 0) result = result.filter(j => (j.salary_min || 0) >= filters.salaryMin);
+    if (search) {
+      const q = search.toLowerCase();
+      result = result.filter(j => j.title.toLowerCase().includes(q) || j.company_name.toLowerCase().includes(q));
+    }
+    setFiltered(result);
+  }, [filters, search, jobs]);
+
+  const handleBookmark = async (jobId) => {
+    if (bookmarks.includes(jobId)) {
+      const bm = await db.entities.Bookmark.filter({ job_id: jobId, user_email: user.email });
+      if (bm.length) await db.entities.Bookmark.delete(bm[0].id);
+      setBookmarks(prev => prev.filter(id => id !== jobId));
+    } else {
+      const job = jobs.find(j => j.id === jobId);
+      await db.entities.Bookmark.create({ job_id: jobId, user_email: user.email, job_title: job?.title, company_name: job?.company_name });
+      setBookmarks(prev => [...prev, jobId]);
+    }
+  };
+
+  if (loading) return (
+    <div className="flex items-center justify-center h-64">
+      <Loader2 className="w-8 h-8 animate-spin text-primary" />
+    </div>
+  );
+
+  return (
+    <div className="space-y-6 pb-24">
+      <div>
+        <h1 className="font-jakarta font-extrabold text-3xl">Find Jobs</h1>
+        <p className="text-muted-foreground mt-1">Discover <span className="font-semibold text-foreground">{filtered.length}</span> opportunities waiting for you</p>
+      </div>
+
+      <div className="relative">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+        <Input
+          placeholder="Search job title or company..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="pl-12 h-12 rounded-xl bg-card border-border/50 text-base"
+        />
+      </div>
+
+      <FilterBar filters={filters} onFilterChange={setFilters} />
+
+      {filtered.length === 0 ? (
+        <div className="text-center py-16 space-y-3">
+          <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto">
+            <Search className="w-8 h-8 text-muted-foreground" />
+          </div>
+          <h3 className="font-heading font-semibold text-lg">No jobs found</h3>
+          <p className="text-muted-foreground text-sm">Try adjusting your filters or search terms</p>
+        </div>
+      ) : (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filtered.map((job, i) => (
+            <JobCard
+              key={job.id}
+              job={job}
+              index={i}
+              isBookmarked={bookmarks.includes(job.id)}
+              onBookmark={handleBookmark}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

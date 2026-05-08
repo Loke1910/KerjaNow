@@ -1,0 +1,130 @@
+{
+  "name": "Job",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "company_logo": {
+      "type": "string",
+      "format": "uri"
+    },
+    "location": {
+      "type": "string"
+    },
+    "distance_km": {
+      "type": "number"
+    },
+    "job_type": {
+      "type": "string",
+      "enum": [
+        "Full-time",
+        "Part-time",
+        "Internship",
+        "Contract",
+        "Freelance"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "F&B",
+        "Retail",
+        "Office",
+        "Technology",
+        "Healthcare",
+        "Education",
+        "Logistics",
+        "Construction",
+        "Creative",
+        "Customer Service",
+        "Other"
+      ]
+    },
+    "salary_min": {
+      "type": "number"
+    },
+    "salary_max": {
+      "type": "number"
+    },
+    "salary_type": {
+      "type": "string",
+      "enum": [
+        "Monthly",
+        "Hourly",
+        "Daily",
+        "Annual"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "string"
+    },
+    "benefits": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Urgent",
+          "High Pay",
+          "No Experience",
+          "Remote",
+          "Flexible Hours",
+          "Training Provided",
+          "Fresh Grad Welcome"
+        ]
+      }
+    },
+    "employer_email": {
+      "type": "string"
+    },
+    "employer_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "trust_score": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "closed",
+        "flagged",
+        "removed"
+      ],
+      "default": "active"
+    },
+    "applicant_count": {
+      "type": "number",
+      "default": 0
+    },
+    "views": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "company_name",
+    "location",
+    "job_type",
+    "category",
+    "salary_min",
+    "description",
+    "employer_email"
+  ]
+}

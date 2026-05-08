@@ -1,0 +1,83 @@
+{
+  "name": "Application",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "applicant_email": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "applicant_phone": {
+      "type": "string"
+    },
+    "applicant_location": {
+      "type": "string"
+    },
+    "applicant_bio": {
+      "type": "string"
+    },
+    "applicant_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "applicant_resume_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "applicant_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reviewed",
+        "shortlisted",
+        "interview",
+        "accepted",
+        "rejected",
+        "withdrawn"
+      ],
+      "default": "pending"
+    },
+    "cover_note": {
+      "type": "string"
+    },
+    "employer_email": {
+      "type": "string"
+    },
+    "employer_notes": {
+      "type": "string"
+    },
+    "interview_date": {
+      "type": "string"
+    },
+    "interview_location": {
+      "type": "string"
+    },
+    "interview_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "job_title",
+    "company_name",
+    "applicant_email",
+    "applicant_name",
+    "employer_email"
+  ]
+}

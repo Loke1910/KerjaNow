@@ -1,0 +1,73 @@
+{
+  "name": "InterviewSlot",
+  "type": "object",
+  "properties": {
+    "employer_email": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "start_time": {
+      "type": "string"
+    },
+    "end_time": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "meeting_link": {
+      "type": "string"
+    },
+    "interview_type": {
+      "type": "string",
+      "enum": [
+        "In-Person",
+        "Video Call",
+        "Phone Call"
+      ],
+      "default": "In-Person"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "booked",
+        "cancelled",
+        "completed"
+      ],
+      "default": "available"
+    },
+    "booked_by_email": {
+      "type": "string"
+    },
+    "booked_by_name": {
+      "type": "string"
+    },
+    "application_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "employer_email",
+    "company_name",
+    "job_id",
+    "job_title",
+    "date",
+    "start_time",
+    "end_time"
+  ]
+}

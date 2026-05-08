@@ -1,0 +1,93 @@
+{
+  "name": "Challenge",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "company_logo": {
+      "type": "string"
+    },
+    "employer_email": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Technology",
+        "Creative",
+        "Marketing",
+        "Customer Service",
+        "Finance",
+        "Operations",
+        "Education",
+        "Other"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Easy",
+        "Medium",
+        "Hard"
+      ],
+      "default": "Medium"
+    },
+    "description": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    },
+    "time_limit_hours": {
+      "type": "number",
+      "default": 48
+    },
+    "deadline": {
+      "type": "string"
+    },
+    "reward": {
+      "type": "string"
+    },
+    "prize_text": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "judging",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "submission_count": {
+      "type": "number",
+      "default": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "company_name",
+    "employer_email",
+    "category",
+    "description",
+    "task",
+    "deadline"
+  ]
+}
